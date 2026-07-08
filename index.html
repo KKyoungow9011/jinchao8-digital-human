@@ -162,7 +162,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-famil
 }
 #ctrl-btn:hover{border-color:var(--gold);color:var(--gold)}
 
-/* Countdown */
+/* Click-to-start overlay */
+#start-overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,.75);z-index:15;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;transition:opacity .5s;
+}
+#start-overlay.hidden{opacity:0;pointer-events:none}
+#start-overlay .start-icon{font-size:48px;margin-bottom:16px;animation:badgePulse 2s ease-in-out infinite}
+#start-overlay .start-text{
+  font-family:'Noto Serif SC',serif;font-size:20px;color:var(--white);letter-spacing:.1em;
+}
+#start-overlay .start-sub{
+  font-size:12px;color:var(--gray);margin-top:8px;letter-spacing:.15em;
+}
 #countdown{
   position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
   font-family:'Noto Serif SC',serif;font-size:72px;color:var(--gold);
@@ -194,7 +208,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-famil
     <div id="avatar-panel">
       <div id="avatar-wrap">
         <div id="avatar-ring"></div>
-        <img id="avatar-img" src="数字人形象.png" alt="数字讲解员 小潮">
+        <img id="avatar-img" src="avatar.png" alt="数字讲解员 小潮">
         <div id="avatar-name">数字讲解员 <strong>· 小潮</strong></div>
         <div id="speaking-indicator">
           <div class="si-bar"></div><div class="si-bar"></div><div class="si-bar"></div><div class="si-bar"></div><div class="si-bar"></div>
@@ -206,7 +220,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-famil
     <!-- Content Panel -->
     <div id="content-panel">
       <div id="image-container">
-        <img src="滨水空间优化方案.png" alt="滨水空间优化方案" id="plan-image">
+        <img src="plan.png" alt="滨水空间优化方案" id="plan-image">
         <div class="annotation" id="anno1" style="top:8%;left:10%;width:35%;height:28%"><div class="anno-label">视听通廊</div></div>
         <div class="annotation" id="anno2" style="top:32%;left:48%;width:38%;height:30%"><div class="anno-label">亲水平台</div></div>
         <div class="annotation" id="anno3" style="top:60%;left:8%;width:42%;height:22%"><div class="anno-label">生态驳岸</div></div>
@@ -226,6 +240,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-famil
 </div>
 
 <div id="countdown"></div>
+
+<!-- Click to start overlay -->
+<div id="start-overlay" onclick="initAndStart()">
+  <div class="start-icon">▶</div>
+  <div class="start-text">点击开始数字人讲解</div>
+  <div class="start-sub">浏览器需要您的点击才能播放语音</div>
+</div>
 
 <script>
 // ═══════════════════════════════════════
@@ -293,7 +314,6 @@ synth.onvoiceschanged = setupVoices;
 // ═══════════════════════════════════════
 
 // Avatar speaking animation
-let pulseTimer = null;
 function startMouthAnim(){
   if(pulseTimer) return;
   avatarImg.classList.add('speaking');
@@ -445,8 +465,16 @@ function startSequence(){
   },700);
 }
 
-// Auto-start after page load
-setTimeout(startSequence, 800);
+// Click-to-start (required for speechSynthesis in modern browsers)
+function initAndStart(){
+  const overlay = document.getElementById('start-overlay');
+  if(!overlay.classList.contains('hidden')){
+    overlay.classList.add('hidden');
+    // Pre-load voices on first click
+    setupVoices();
+    startSequence();
+  }
+}
 
 // ═══════════════════════════════════════
 // KEYBOARD CONTROLS
