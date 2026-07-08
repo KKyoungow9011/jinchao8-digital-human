@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>今潮8弄 · 数字人讲解 — 滨水空间优化方案</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e17;
+  --panel: #111620;
+  --gold: #c9a96e;
+  --gold-light: #e0c78a;
+  --white: #e8e4dd;
+  --gray: #7a8a9a;
+  --accent: #2a5c8a;
+  --skin: #e8d5c4;
+  --suit: #1a2740;
+  --tie: #c9a96e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:'Noto Sans SC',sans-serif;user-select:none}
+
+/* ═══════════ LAYOUT ═══════════ */
+#app{display:flex;width:100%;height:100%;flex-direction:column}
+
+/* Header */
+#header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 28px;background:var(--panel);border-bottom:1px solid rgba(255,255,255,.06);
+  flex-shrink:0;
+}
+#header .title{font-family:'Noto Serif SC',serif;font-size:18px;color:var(--white);letter-spacing:.05em}
+#header .title span{color:var(--gold);margin:0 4px}
+#header .badge{
+  font-size:11px;color:var(--gold);border:1px solid rgba(201,169,110,.3);
+  padding:4px 12px;border-radius:20px;letter-spacing:.1em;
+  animation:badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse{0%,100%{opacity:.7}50%{opacity:1}}
+
+/* Main content */
+#main{display:flex;flex:1;min-height:0}
+
+/* ── LEFT: Digital Human ── */
+#avatar-panel{
+  width:34%;min-width:280px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#0d1320 0%,#111620 50%,#0d1320 100%);
+  border-right:1px solid rgba(255,255,255,.05);position:relative;overflow:hidden;
+}
+/* Ambient glow behind avatar */
+#avatar-panel::before{
+  content:'';position:absolute;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,169,110,.08) 0%,transparent 70%);
+  top:30%;animation:glowFloat 4s ease-in-out infinite;
+}
+@keyframes glowFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.05)}}
+
+/* Avatar container */
+#avatar-wrap{
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
+}
+#avatar{
+  position:relative;width:140px;height:180px;
+}
+/* Head */
+.av-head{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:72px;height:82px;background:var(--skin);border-radius:40px 40px 36px 36px;
+}
+/* Hair */
+.av-hair{
+  position:absolute;top:-4px;left:50%;transform:translateX(-50%);
+  width:78px;height:48px;background:#2a2218;border-radius:42px 42px 8px 8px;
+}
+.av-hair::after{
+  content:'';position:absolute;bottom:-8px;left:-4px;
+  width:86px;height:16px;background:#2a2218;border-radius:0 0 20px 20px;
+}
+/* Eyes */
+.av-eye{
+  position:absolute;width:8px;height:10px;background:#1a1814;border-radius:50%;
+  top:42px;transition:transform .15s;
+}
+.av-eye.left{left:26px}.av-eye.right{right:26px}
+.av-eye.blink{transform:scaleY(.15)}
+/* Glasses */
+.av-glasses{
+  position:absolute;top:38px;left:50%;transform:translateX(-50%);
+  width:52px;height:18px;border:1.5px solid rgba(201,169,110,.5);border-radius:10px;
+  background:rgba(201,169,110,.03);
+}
+/* Nose */
+.av-nose{
+  position:absolute;top:52px;left:50%;transform:translateX(-50%);
+  width:6px;height:5px;background:rgba(0,0,0,.1);border-radius:0 0 50% 50%;
+}
+/* Mouth */
+.av-mouth{
+  position:absolute;top:62px;left:50%;transform:translateX(-50%);
+  width:16px;height:5px;background:#c47a6a;border-radius:0 0 8px 8px;
+  transition:all .08s;
+}
+.av-mouth.speaking{height:10px;width:20px;border-radius:0 0 10px 10px;background:#b85a4a}
+
+/* Body */
+.av-body{
+  position:absolute;top:78px;left:50%;transform:translateX(-50%);
+  width:88px;height:62px;background:var(--suit);border-radius:4px 4px 0 0;
+}
+.av-collar{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:16px solid transparent;border-right:16px solid transparent;
+  border-top:22px solid #f5f0e8;
+}
+.av-tie{
+  position:absolute;top:8px;left:50%;transform:translateX(-50%);
+  width:4px;height:28px;background:var(--tie);
+  clip-path:polygon(50% 0,100% 30%,80% 100%,50% 70%,20% 100%,0 30%);
+}
+/* Shoulders */
+.av-shoulders{
+  position:absolute;top:136px;left:50%;transform:translateX(-50%);
+  width:110px;height:22px;background:var(--suit);border-radius:20px 20px 0 0;
+}
+
+/* Name plate */
+#avatar-name{
+  margin-top:8px;font-size:12px;color:var(--gray);letter-spacing:.15em;
+  text-align:center;
+}
+#avatar-name strong{color:var(--gold);font-weight:500}
+
+/* Speaking indicator */
+#speaking-indicator{
+  display:flex;align-items:center;gap:6px;margin-top:14px;opacity:0;transition:opacity .3s;
+}
+#speaking-indicator.active{opacity:1}
+.si-bar{width:2px;background:var(--gold);border-radius:1px;animation:siAnim .4s ease-in-out infinite}
+.si-bar:nth-child(1){height:8px;animation-delay:0s}
+.si-bar:nth-child(2){height:16px;animation-delay:.12s}
+.si-bar:nth-child(3){height:6px;animation-delay:.24s}
+.si-bar:nth-child(4){height:14px;animation-delay:.18s}
+.si-bar:nth-child(5){height:10px;animation-delay:.06s}
+@keyframes siAnim{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.4)}}
+
+/* Subtitles under avatar */
+#subtitle-box{
+  width:85%;max-width:320px;min-height:48px;margin-top:16px;
+  text-align:center;position:relative;z-index:2;
+}
+#subtitle-box .sub-text{
+  font-family:'Noto Serif SC',serif;font-size:15px;color:var(--white);
+  line-height:1.7;letter-spacing:.04em;transition:opacity .4s;
+}
+
+/* ── RIGHT: Content panel ── */
+#content-panel{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px;position:relative;background:#0a0e17;
+}
+#image-container{
+  position:relative;width:100%;max-width:820px;
+  border-radius:6px;overflow:hidden;
+  box-shadow:0 4px 32px rgba(0,0,0,.5);
+}
+#image-container img{
+  width:100%;height:auto;display:block;border-radius:6px;
+}
+/* Annotation highlights */
+.annotation{
+  position:absolute;border:2px solid var(--gold);
+  border-radius:4px;background:rgba(201,169,110,.08);
+  opacity:0;transition:opacity .5s,transform .5s;
+  pointer-events:none;
+}
+.annotation.active{opacity:1}
+.annotation .anno-label{
+  position:absolute;top:-28px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:#0a0e17;font-size:11px;font-weight:600;
+  padding:3px 10px;border-radius:3px;white-space:nowrap;letter-spacing:.05em;
+}
+
+/* ── BOTTOM NAV ── */
+#nav-bar{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:14px 28px;background:var(--panel);border-top:1px solid rgba(255,255,255,.06);
+  flex-shrink:0;
+}
+.nav-seg{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:22px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.08);background:transparent;
+  transition:all .3s;font-size:12px;color:var(--gray);
+  font-family:'Noto Sans SC',sans-serif;
+}
+.nav-seg:hover{border-color:rgba(201,169,110,.3);color:var(--white)}
+.nav-seg.active{background:rgba(201,169,110,.12);border-color:var(--gold);color:var(--gold)}
+.nav-seg.played{color:var(--white);border-color:rgba(255,255,255,.15)}
+.nav-seg .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.nav-seg .seg-label{letter-spacing:.05em}
+
+/* Controls */
+#ctrl-btn{
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);
+  background:transparent;color:var(--white);cursor:pointer;display:flex;
+  align-items:center;justify-content:center;font-size:14px;transition:all .2s;
+  margin:0 8px;flex-shrink:0;
+}
+#ctrl-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Countdown */
+#countdown{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Noto Serif SC',serif;font-size:72px;color:var(--gold);
+  z-index:20;pointer-events:none;opacity:0;transition:opacity .3s;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  #main{flex-direction:column}
+  #avatar-panel{width:100%;min-width:auto;flex-shrink:0;padding:16px 0;border-right:none;border-bottom:1px solid rgba(255,255,255,.05)}
+  #avatar{width:90px;height:120px}
+  .av-head{width:52px;height:60px;border-radius:30px 30px 26px 26px}
+  .av-hair{width:56px;height:34px;border-radius:30px 30px 4px 4px}
+  .av-hair::after{width:62px;height:12px;bottom:-6px;left:-3px}
+  .av-eye{width:6px;height:7px;top:30px}.av-eye.left{left:18px}.av-eye.right{right:18px}
+  .av-glasses{top:27px;width:38px;height:13px}
+  .av-nose{top:37px;width:5px;height:4px}
+  .av-mouth{top:44px;width:12px;height:4px}
+  .av-mouth.speaking{height:8px;width:16px}
+  .av-body{top:56px;width:64px;height:44px}
+  .av-collar{border-left-width:12px;border-right-width:12px;border-top-width:16px}
+  .av-tie{top:5px;width:3px;height:20px}
+  .av-shoulders{top:96px;width:80px;height:16px}
+  #avatar-name{margin-top:4px;font-size:11px}
+  #content-panel{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <!-- Header -->
+  <div id="header">
+    <div class="title">今潮8弄<span>·</span>滨水空间优化方案</div>
+    <div class="badge">🤖 AI数字人讲解</div>
+  </div>
+
+  <!-- Main -->
+  <div id="main">
+    <!-- Avatar Panel -->
+    <div id="avatar-panel">
+      <div id="avatar-wrap">
+        <div id="avatar">
+          <div class="av-hair"></div>
+          <div class="av-head"></div>
+          <div class="av-glasses"></div>
+          <div class="av-eye left"></div>
+          <div class="av-eye right"></div>
+          <div class="av-nose"></div>
+          <div class="av-mouth" id="mouth"></div>
+          <div class="av-body">
+            <div class="av-collar"></div>
+            <div class="av-tie"></div>
+          </div>
+          <div class="av-shoulders"></div>
+        </div>
+        <div id="avatar-name">数字讲解员 <strong>· 小潮</strong></div>
+        <div id="speaking-indicator">
+          <div class="si-bar"></div><div class="si-bar"></div><div class="si-bar"></div><div class="si-bar"></div><div class="si-bar"></div>
+        </div>
+      </div>
+      <div id="subtitle-box"><div class="sub-text" id="subtitle"></div></div>
+    </div>
+
+    <!-- Content Panel -->
+    <div id="content-panel">
+      <div id="image-container">
+        <img src="滨水空间优化方案.png" alt="滨水空间优化方案" id="plan-image">
+        <div class="annotation" id="anno1" style="top:8%;left:10%;width:35%;height:28%"><div class="anno-label">视听通廊</div></div>
+        <div class="annotation" id="anno2" style="top:32%;left:48%;width:38%;height:30%"><div class="anno-label">亲水平台</div></div>
+        <div class="annotation" id="anno3" style="top:60%;left:8%;width:42%;height:22%"><div class="anno-label">生态驳岸</div></div>
+        <div class="annotation" id="anno4" style="top:8%;left:6%;width:86%;height:80%"><div class="anno-label">✨ 滨水空间全貌</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div id="nav-bar">
+    <button class="nav-seg active" data-seg="0"><span class="dot"></span><span class="seg-label">视听通廊</span></button>
+    <button class="nav-seg" data-seg="1"><span class="dot"></span><span class="seg-label">亲水平台</span></button>
+    <button class="nav-seg" data-seg="2"><span class="dot"></span><span class="seg-label">生态驳岸</span></button>
+    <button class="nav-seg" data-seg="3"><span class="dot"></span><span class="seg-label">夜景照明</span></button>
+    <button id="ctrl-btn" title="播放/暂停">▶</button>
+  </div>
+</div>
+
+<div id="countdown"></div>
+
+<script>
+// ═══════════════════════════════════════
+// SCRIPT DATA
+// ═══════════════════════════════════════
+const segments = [
+  {
+    id:'anno1',
+    text:'今潮8弄滨水空间优化方案，首先打造了一条贯穿南北的<b>视听通廊</b>。这条通廊将苏州河景观引入街区内部，让游客在漫步中自然感受到水岸与里弄的空间对话。',
+    label:'视听通廊'
+  },
+  {
+    id:'anno2',
+    text:'沿河设置<b>多级亲水平台</b>，打破传统垂直驳岸的隔离感。不同高度的平台适应不同水位，既是观景休憩的场所，也是举办水上集市、露天演出的弹性空间。',
+    label:'亲水平台'
+  },
+  {
+    id:'anno3',
+    text:'在生态层面，方案采用<b>软硬结合</b>的驳岸处理方式。硬质驳岸保障防洪安全，软质生态带则恢复滨水植被，为街区引入自然生物多样性。',
+    label:'生态驳岸'
+  },
+  {
+    id:'anno4',
+    text:'夜间，滨水空间通过<b>分级照明系统</b>营造温馨氛围——步道灯、建筑轮廓灯、水面倒影形成三重光影层次。滨水空间不仅是物理更新，更是今潮8弄从"临水"到"亲水"的质的飞跃。',
+    label:'夜景照明'
+  }
+];
+
+// ═══════════════════════════════════════
+// DOM REFS
+// ═══════════════════════════════════════
+const mouth = document.getElementById('mouth');
+const subtitle = document.getElementById('subtitle');
+const speakInd = document.getElementById('speaking-indicator');
+const countdown = document.getElementById('countdown');
+const ctrlBtn = document.getElementById('ctrl-btn');
+const navBtns = document.querySelectorAll('.nav-seg');
+const eyeL = document.querySelector('.av-eye.left');
+const eyeR = document.querySelector('.av-eye.right');
+const annotations = document.querySelectorAll('.annotation');
+
+// ═══════════════════════════════════════
+// TTS SETUP
+// ═══════════════════════════════════════
+let synth = window.speechSynthesis;
+let currentVoice = null;
+let isSpeaking = false;
+let currentSeg = -1;
+let autoMode = true;
+let mouthTimer = null;
+let blinkTimer = null;
+
+// Find best Chinese voice
+function setupVoices(){
+  const voices = synth.getVoices();
+  // Priority: Tingting (macOS) > Chinese female > any Chinese
+  currentVoice = voices.find(v=>v.name.includes('Tingting')) ||
+                 voices.find(v=>v.lang.startsWith('zh') && v.name.includes('Female')) ||
+                 voices.find(v=>v.lang.startsWith('zh-CN')) ||
+                 voices.find(v=>v.lang.startsWith('zh'));
+}
+setupVoices();
+synth.onvoiceschanged = setupVoices;
+
+// ═══════════════════════════════════════
+// AVATAR ANIMATIONS
+// ═══════════════════════════════════════
+
+// Blinking
+function blink(){
+  eyeL.classList.add('blink');
+  eyeR.classList.add('blink');
+  setTimeout(()=>{eyeL.classList.remove('blink');eyeR.classList.remove('blink')},150);
+}
+function startBlinking(){
+  blinkTimer = setInterval(()=>{
+    if(Math.random()<.35) blink();
+  },2800);
+}
+startBlinking();
+
+// Mouth animation while speaking
+function startMouthAnim(){
+  if(mouthTimer) return;
+  let open = false;
+  mouthTimer = setInterval(()=>{
+    open = !open;
+    if(open) mouth.classList.add('speaking');
+    else mouth.classList.remove('speaking');
+  }, 140);
+}
+function stopMouthAnim(){
+  if(mouthTimer){clearInterval(mouthTimer);mouthTimer=null}
+  mouth.classList.remove('speaking');
+}
+
+// ═══════════════════════════════════════
+// TTS SPEAK
+// ═══════════════════════════════════════
+function speakSegment(idx){
+  if(idx >= segments.length) return;
+
+  // Stop any current speech
+  synth.cancel();
+  stopMouthAnim();
+  isSpeaking = false;
+
+  currentSeg = idx;
+  const seg = segments[idx];
+
+  // Update UI
+  updateNav(idx);
+  subtitle.innerHTML = seg.text;
+  speakInd.classList.add('active');
+
+  // Show annotation
+  annotations.forEach(a=>a.classList.remove('active'));
+  const anno = document.getElementById(seg.id);
+  if(anno) anno.classList.add('active');
+
+  // Create utterance
+  const utterance = new SpeechSynthesisUtterance(seg.text);
+  utterance.voice = currentVoice;
+  utterance.lang = 'zh-CN';
+  utterance.rate = 0.95;
+  utterance.pitch = 1.05;
+  utterance.volume = 1;
+
+  utterance.onstart = ()=>{
+    isSpeaking = true;
+    startMouthAnim();
+  };
+  utterance.onend = ()=>{
+    isSpeaking = false;
+    stopMouthAnim();
+    speakInd.classList.remove('active');
+    // Auto advance
+    if(autoMode && idx < segments.length-1){
+      setTimeout(()=>speakSegment(idx+1), 600);
+    }else if(idx === segments.length-1){
+      // Loop back hint
+      ctrlBtn.textContent = '↻';
+      ctrlBtn.title = '重新播放';
+    }
+  };
+  utterance.onerror = (e)=>{
+    if(e.error !== 'canceled' && e.error !== 'interrupted'){
+      console.warn('TTS error:', e.error);
+    }
+    isSpeaking = false;
+    stopMouthAnim();
+    speakInd.classList.remove('active');
+  };
+
+  synth.speak(utterance);
+}
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+function updateNav(activeIdx){
+  navBtns.forEach((btn,i)=>{
+    btn.classList.remove('active','played');
+    if(i === activeIdx) btn.classList.add('active');
+    else if(i < activeIdx) btn.classList.add('played');
+  });
+}
+
+navBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const idx = parseInt(btn.dataset.seg);
+    autoMode = false;
+    synth.cancel();
+    stopMouthAnim();
+    isSpeaking = false;
+    speakInd.classList.remove('active');
+    speakSegment(idx);
+  });
+});
+
+// ═══════════════════════════════════════
+// PLAY/PAUSE BUTTON
+// ═══════════════════════════════════════
+ctrlBtn.addEventListener('click',()=>{
+  if(currentSeg === segments.length-1 && !isSpeaking){
+    // Replay from start
+    currentSeg = -1;
+    autoMode = true;
+    ctrlBtn.textContent = '▶';
+    annotations.forEach(a=>a.classList.remove('active'));
+    subtitle.innerHTML = '';
+    updateNav(-1);
+    startSequence();
+    return;
+  }
+  if(isSpeaking){
+    synth.cancel();
+    stopMouthAnim();
+    isSpeaking = false;
+    speakInd.classList.remove('active');
+    ctrlBtn.textContent = '▶';
+  }else{
+    autoMode = true;
+    ctrlBtn.textContent = '⏸';
+    if(currentSeg < 0) speakSegment(0);
+    else speakSegment(currentSeg);
+  }
+});
+
+// ═══════════════════════════════════════
+// START SEQUENCE
+// ═══════════════════════════════════════
+function startSequence(){
+  ctrlBtn.textContent = '⏸';
+  // Countdown
+  let cd = 3;
+  countdown.style.opacity = '1';
+  countdown.textContent = cd;
+  const cdTimer = setInterval(()=>{
+    cd--;
+    if(cd <= 0){
+      clearInterval(cdTimer);
+      countdown.style.opacity = '0';
+      speakSegment(0);
+    }else{
+      countdown.textContent = cd;
+    }
+  },700);
+}
+
+// Auto-start after page load
+setTimeout(startSequence, 800);
+
+// ═══════════════════════════════════════
+// KEYBOARD CONTROLS
+// ═══════════════════════════════════════
+document.addEventListener('keydown',(e)=>{
+  switch(e.code){
+    case 'Space':
+      e.preventDefault();
+      ctrlBtn.click();
+      break;
+    case 'ArrowRight':
+      e.preventDefault();
+      if(currentSeg < segments.length-1){
+        autoMode = false;
+        synth.cancel();stopMouthAnim();isSpeaking=false;speakInd.classList.remove('active');
+        speakSegment(currentSeg+1);
+      }
+      break;
+    case 'ArrowLeft':
+      e.preventDefault();
+      if(currentSeg > 0){
+        autoMode = false;
+        synth.cancel();stopMouthAnim();isSpeaking=false;speakInd.classList.remove('active');
+        speakSegment(currentSeg-1);
+      }
+      break;
+    case 'KeyR':
+      e.preventDefault();
+      synth.cancel();stopMouthAnim();isSpeaking=false;speakInd.classList.remove('active');
+      currentSeg=-1;autoMode=true;ctrlBtn.textContent='▶';
+      annotations.forEach(a=>a.classList.remove('active'));
+      subtitle.innerHTML='';updateNav(-1);
+      startSequence();
+      break;
+  }
+});
+</script>
+</body>
+</html>
